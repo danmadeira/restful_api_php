@@ -1,0 +1,24 @@
+Options -Indexes
+
+# Impede acesso direto a arquivos ocultos (ex.: .htaccess, .env) e extensões sensíveis
+<FilesMatch "(^\.|\.(sql|log|md|bak|ini|sh|lock)$)">
+    Require all denied
+</FilesMatch>
+
+# Opcional para ambientes Apache 2.4+ com AllowOverride AuthConfig que não repassam Authorization via RewriteRule:
+# CGIPassAuth On
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Repassa Authorization para $_SERVER['HTTP_AUTHORIZATION']
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Não reescreve arquivos ou diretórios reais em public_html/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Encaminha todas as demais requisições ao Front Controller
+    RewriteRule ^ index.php [L]
+</IfModule>

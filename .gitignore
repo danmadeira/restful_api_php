@@ -1,0 +1,27 @@
+# Environment and installation lock
+.env
+storage/installed.lock
+
+# Runtime storage (keep directories via .gitkeep)
+storage/logs/*
+!storage/logs/.gitkeep
+storage/scripts/*
+!storage/scripts/.gitkeep
+storage/temp/*
+!storage/temp/.gitkeep
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+#Development files
+AGENTS.md
+*.sh
+!install_lamp.sh
+!uninstall_lamp.sh
+*.md5
+*.txt
