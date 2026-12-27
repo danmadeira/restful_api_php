@@ -115,7 +115,7 @@ A plataforma reúne, em uma única base de código modular (PSR-4 `App\`), quatr
 
 #### 1. Clonar o repositório
 ```bash
-git clone https://github.com/<seu-usuario>/restful_api_php.git
+git clone https://github.com/danmadeira/restful_api_php.git
 cd restful_api_php
 ```
 
